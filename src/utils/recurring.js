@@ -1,7 +1,6 @@
-
 export const detectRecurring = (expenses = []) => {
   const groups = expenses.reduce((a, e) => {
-    const key = (e.merchant || '').trim().toLowerCase();
+    const key = (e.merchant || "").trim().toLowerCase();
 
     if (!key) return a;
 
@@ -31,28 +30,22 @@ export const detectRecurring = (expenses = []) => {
       const median =
         values.length % 2
           ? values[(values.length - 1) / 2]
-          : (values[values.length / 2 - 1] +
-              values[values.length / 2]) /
-            2;
+          : (values[values.length / 2 - 1] + values[values.length / 2]) / 2;
 
       return {
-        merchant:
-          chosen.at(-1)?.merchant || chosen[0]?.merchant,
-        category: chosen.at(-1)?.category || 'Other',
+        merchant: chosen.at(-1)?.merchant || chosen[0]?.merchant,
+        category: chosen.at(-1)?.category || "Other",
         amount: median,
         months: chosen.length,
-        values
+        values,
       };
     })
     .filter(
       (r) =>
-        r.months >= 3 &&
-        r.values.every((v) => medianTolerance(v, r.amount))
+        r.months >= 3 && r.values.every((v) => medianTolerance(v, r.amount)),
     )
     .sort((a, b) => b.amount - a.amount);
 };
 
 const medianTolerance = (value, median) =>
-  median === 0
-    ? value === 0
-    : Math.abs(value - median) / median <= 0.05;
+  median === 0 ? value === 0 : Math.abs(value - median) / median <= 0.05;

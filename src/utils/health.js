@@ -1,11 +1,6 @@
+import { monthKey, prevMonthKey } from "./format";
 
-import { monthKey, prevMonthKey } from './format';
-
-export function healthScore({
-  expenses = [],
-  budgets = [],
-  income = 0
-}) {
+export function healthScore({ expenses = [], budgets = [], income = 0 }) {
   const month = monthKey();
   const previous = prevMonthKey(month);
 
@@ -24,7 +19,7 @@ export function healthScore({
           .filter(
             (e) =>
               e.date?.startsWith(month) &&
-              (b.category === 'All' || e.category === b.category)
+              (b.category === "All" || e.category === b.category),
           )
           .reduce((x, e) => x + Number(e.amount || 0), 0);
 
@@ -34,10 +29,10 @@ export function healthScore({
       }, 0) / budgetRows.length;
 
     components.push({
-      label: 'Budget adherence',
+      label: "Budget adherence",
       points: Math.round(40 * average),
       max: 40,
-      note: 'Budgets under 80% used earn full points.'
+      note: "Budgets under 80% used earn full points.",
     });
   }
 
@@ -45,12 +40,10 @@ export function healthScore({
     const rate = (income - currentSpend) / income;
 
     components.push({
-      label: 'Savings rate',
-      points: Math.round(
-        30 * Math.min(1, Math.max(0, rate / 0.2))
-      ),
+      label: "Savings rate",
+      points: Math.round(30 * Math.min(1, Math.max(0, rate / 0.2))),
       max: 30,
-      note: 'Up to 20% unspent income earns full points.'
+      note: "Up to 20% unspent income earns full points.",
     });
   }
 
@@ -58,23 +51,18 @@ export function healthScore({
 
   const previousSpend = expenses
     .filter(
-      (e) =>
-        e.date?.startsWith(previous) &&
-        Number(e.date.slice(8, 10)) <= day
+      (e) => e.date?.startsWith(previous) && Number(e.date.slice(8, 10)) <= day,
     )
     .reduce((s, e) => s + Number(e.amount || 0), 0);
 
   if (previousSpend > 0) {
-    const change =
-      ((currentSpend - previousSpend) / previousSpend) * 100;
+    const change = ((currentSpend - previousSpend) / previousSpend) * 100;
 
     components.push({
-      label: 'Spending trend',
-      points: Math.round(
-        30 * Math.min(1, Math.max(0, (30 - change) / 40))
-      ),
+      label: "Spending trend",
+      points: Math.round(30 * Math.min(1, Math.max(0, (30 - change) / 40))),
       max: 30,
-      note: 'Spending less than the same period last month scores higher.'
+      note: "Spending less than the same period last month scores higher.",
     });
   }
 
@@ -84,6 +72,6 @@ export function healthScore({
   return {
     score: available ? Math.round((earned / available) * 100) : null,
     components,
-    currentSpend
+    currentSpend,
   };
 }

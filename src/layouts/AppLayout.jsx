@@ -1,6 +1,5 @@
-
-import { useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useState } from "react";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   Menu,
   Sun,
@@ -16,21 +15,21 @@ import {
   User,
   Info,
   StickyNote,
-  X
-} from 'lucide-react';
-import { useAuth, useTheme } from '../context/AppContext';
+  X,
+} from "lucide-react";
+import { useAuth, useTheme } from "../context/AppContext";
 
 const links = [
-  ['/dashboard', 'Dashboard', LayoutDashboard],
-  ['/expenses', 'Expenses', Receipt],
-  ['/budget', 'Budget', Wallet],
-  ['/groups', 'Groups', Users],
-  ['/settlement', 'Settlement', ArrowLeftRight],
-  ['/analytics', 'Analytics', BarChart3],
-  ['/ai-insights', 'AI Insights', Sparkles],
-  ['/notes', 'Notes', StickyNote],
-  ['/profile', 'Profile', User],
-  ['/about', 'About', Info]
+  ["/dashboard", "Dashboard", LayoutDashboard],
+  ["/expenses", "Expenses", Receipt],
+  ["/budget", "Budget", Wallet],
+  ["/groups", "Groups", Users],
+  ["/settlement", "Settlement", ArrowLeftRight],
+  ["/analytics", "Analytics", BarChart3],
+  ["/ai-insights", "AI Insights", Sparkles],
+  ["/notes", "Notes", StickyNote],
+  ["/profile", "Profile", User],
+  ["/about", "About", Info],
 ];
 
 function Brand() {
@@ -58,7 +57,7 @@ export default function AppLayout() {
 
   const handleLogout = () => {
     logout();
-    nav('/auth');
+    nav("/auth");
   };
 
   return (
@@ -89,17 +88,13 @@ export default function AppLayout() {
             <button
               className="icon-btn"
               aria-label={
-                theme === 'dark'
-                  ? 'Switch to light theme'
-                  : 'Switch to dark theme'
+                theme === "dark"
+                  ? "Switch to light theme"
+                  : "Switch to dark theme"
               }
               onClick={toggle}
             >
-              {theme === 'dark' ? (
-                <Sun size={18} />
-              ) : (
-                <Moon size={18} />
-              )}
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
 
             <button
@@ -116,7 +111,7 @@ export default function AppLayout() {
       <div className="mx-auto flex max-w-[1440px]">
         <aside
           className={`fixed inset-y-0 left-0 z-70 w-72 transform border-r bg-surface p-4 pt-20 transition-transform md:sticky md:top-16 md:z-0 md:h-[calc(100vh-64px)] md:w-64 md:translate-x-0 md:border-b-0 md:pt-6 ${
-            open ? 'translate-x-0' : '-translate-x-full'
+            open ? "translate-x-0" : "-translate-x-full"
           }`}
         >
           <div className="mb-5 flex items-center justify-between md:hidden">
@@ -140,8 +135,8 @@ export default function AppLayout() {
                 className={({ isActive }) =>
                   `group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     isActive
-                      ? 'bg-surface-2 text-brand-text before:absolute before:inset-y-2 before:left-0 before:w-0.5 before:rounded-full before:bg-pink'
-                      : 'text-muted hover:bg-surface-2 hover:text-ink'
+                      ? "bg-surface-2 text-brand-text before:absolute before:inset-y-2 before:left-0 before:w-0.5 before:rounded-full before:bg-pink"
+                      : "text-muted hover:bg-surface-2 hover:text-ink"
                   }`
                 }
               >

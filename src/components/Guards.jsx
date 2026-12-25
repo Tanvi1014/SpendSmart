@@ -1,7 +1,6 @@
-
-import { Component } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AppContext';
+import { Component } from "react";
+import { Navigate, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AppContext";
 
 export function ProtectedRoute({ children }) {
   const { currentUser } = useAuth();
@@ -10,11 +9,7 @@ export function ProtectedRoute({ children }) {
   return currentUser ? (
     children
   ) : (
-    <Navigate
-      to="/auth"
-      replace
-      state={{ from: location.pathname }}
-    />
+    <Navigate to="/auth" replace state={{ from: location.pathname }} />
   );
 }
 
@@ -23,13 +18,13 @@ export class ErrorBoundary extends Component {
     super(props);
 
     this.state = {
-      error: null
+      error: null,
     };
   }
 
   static getDerivedStateFromError(error) {
     return {
-      error
+      error,
     };
   }
 
@@ -38,12 +33,9 @@ export class ErrorBoundary extends Component {
   }
 
   componentDidUpdate(prev) {
-    if (
-      prev.location !== this.props.location &&
-      this.state.error
-    ) {
+    if (prev.location !== this.props.location && this.state.error) {
       this.setState({
-        error: null
+        error: null,
       });
     }
   }
@@ -57,12 +49,11 @@ export class ErrorBoundary extends Component {
               Something went wrong
             </p>
 
-            <h1 className="mt-3">
-              Let’s reset this view.
-            </h1>
+            <h1 className="mt-3">Let’s reset this view.</h1>
 
             <p className="mt-3 text-muted">
-              The app hit an unexpected render error. Your local data is still untouched.
+              The app hit an unexpected render error. Your local data is still
+              untouched.
             </p>
 
             <div className="mt-6 flex justify-center gap-2">
@@ -73,10 +64,7 @@ export class ErrorBoundary extends Component {
                 Reload
               </button>
 
-              <a
-                className="btn btn-ghost"
-                href="/"
-              >
+              <a className="btn btn-ghost" href="/">
                 Go home
               </a>
             </div>

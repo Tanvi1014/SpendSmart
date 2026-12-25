@@ -1,11 +1,8 @@
-
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { getData, saveData } from '../services/storage';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { getData, saveData } from "../services/storage";
 
 export default function useLocalStorage(key, fallback) {
-  const [value, setValue] = useState(() =>
-    getData(key, fallback)
-  );
+  const [value, setValue] = useState(() => getData(key, fallback));
 
   const keyRef = useRef(key);
   const skipPersist = useRef(false);
@@ -34,17 +31,15 @@ export default function useLocalStorage(key, fallback) {
       }
     };
 
-    window.addEventListener('storage', onStorage);
+    window.addEventListener("storage", onStorage);
 
     return () => {
-      window.removeEventListener('storage', onStorage);
+      window.removeEventListener("storage", onStorage);
     };
   }, [key, fallback]);
 
   const set = useCallback((next) => {
-    setValue((current) =>
-      typeof next === 'function' ? next(current) : next
-    );
+    setValue((current) => (typeof next === "function" ? next(current) : next));
   }, []);
 
   return [value, set];

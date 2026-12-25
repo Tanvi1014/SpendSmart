@@ -1,163 +1,95 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense } from "react";
 
-import {
-    Navigate,
-    Route,
-    Routes,
-    useLocation
-} from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 
-import AppLayout from './layouts/AppLayout';
+import AppLayout from "./layouts/AppLayout";
 
-import {
-    ErrorBoundary,
-    ProtectedRoute
-} from './components/Guards';
-
+import { ErrorBoundary, ProtectedRoute } from "./components/Guards";
 
 // Lazy loading all pages
 
-const Home = lazy(() => import('./pages/Home'));
-const Auth = lazy(() => import('./pages/Auth'));
-const About = lazy(() => import('./pages/About'));
-const Dashboard = lazy(() => import('./pages/Dashboard'));
-const Expenses = lazy(() => import('./pages/Expenses'));
-const Budget = lazy(() => import('./pages/Budget'));
-const Groups = lazy(() => import('./pages/Groups'));
-const Settlement = lazy(() => import('./pages/Settlement'));
-const Analytics = lazy(() => import('./pages/Analytics'));
-const AIInsights = lazy(() => import('./pages/AIInsights'));
-const Profile = lazy(() => import('./pages/Profile'));
-const Notes = lazy(() => import('./pages/Notes'));
-const NotFound = lazy(() => import('./pages/NotFound'));
-
+const Home = lazy(() => import("./pages/Home"));
+const Auth = lazy(() => import("./pages/Auth"));
+const About = lazy(() => import("./pages/About"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Expenses = lazy(() => import("./pages/Expenses"));
+const Budget = lazy(() => import("./pages/Budget"));
+const Groups = lazy(() => import("./pages/Groups"));
+const Settlement = lazy(() => import("./pages/Settlement"));
+const Analytics = lazy(() => import("./pages/Analytics"));
+const AIInsights = lazy(() => import("./pages/AIInsights"));
+const Profile = lazy(() => import("./pages/Profile"));
+const Notes = lazy(() => import("./pages/Notes"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Application Routes
 
 function AppRoutes() {
+  const location = useLocation();
 
-    const location = useLocation();
+  return (
+    <ErrorBoundary location={location.pathname}>
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-canvas text-sm text-muted">
+            Loading…
+          </div>
+        }
+      >
+        <Routes>
+          {/* Public Routes */}
 
-    return (
-        <ErrorBoundary location={location.pathname}>
+          <Route path="/" element={<Home />} />
 
-            <Suspense
-                fallback={
-                    <div className="flex min-h-screen items-center justify-center bg-canvas text-sm text-muted">
-                        Loading…
-                    </div>
-                }
-            >
+          <Route path="/auth" element={<Auth />} />
 
-                <Routes>
+          <Route path="/about" element={<About />} />
 
-                    {/* Public Routes */}
+          {/* Protected Routes */}
 
-                    <Route
-                        path="/"
-                        element={<Home />}
-                    />
+          <Route
+            element={
+              <ProtectedRoute>
+                <AppLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route path="/dashboard" element={<Dashboard />} />
 
-                    <Route
-                        path="/auth"
-                        element={<Auth />}
-                    />
+            <Route path="/expenses" element={<Expenses />} />
 
-                    <Route
-                        path="/about"
-                        element={<About />}
-                    />
+            <Route path="/budget" element={<Budget />} />
 
+            <Route path="/groups" element={<Groups />} />
 
-                    {/* Protected Routes */}
+            <Route path="/settlement" element={<Settlement />} />
 
-                    <Route
-                        element={
-                            <ProtectedRoute>
-                                <AppLayout />
-                            </ProtectedRoute>
-                        }
-                    >
+            <Route path="/analytics" element={<Analytics />} />
 
-                        <Route
-                            path="/dashboard"
-                            element={<Dashboard />}
-                        />
+            <Route path="/ai-insights" element={<AIInsights />} />
 
-                        <Route
-                            path="/expenses"
-                            element={<Expenses />}
-                        />
+            <Route path="/notes" element={<Notes />} />
 
-                        <Route
-                            path="/budget"
-                            element={<Budget />}
-                        />
+            <Route path="/profile" element={<Profile />} />
+          </Route>
 
-                        <Route
-                            path="/groups"
-                            element={<Groups />}
-                        />
+          {/* Not Found Route */}
 
-                        <Route
-                            path="/settlement"
-                            element={<Settlement />}
-                        />
+          <Route path="/404" element={<NotFound />} />
 
-                        <Route
-                            path="/analytics"
-                            element={<Analytics />}
-                        />
+          <Route path="*" element={<NotFound />} />
 
-                        <Route
-                            path="/ai-insights"
-                            element={<AIInsights />}
-                        />
+          {/* Redirect Route */}
 
-                        <Route
-                            path="/notes"
-                            element={<Notes />}
-                        />
-
-                        <Route
-                            path="/profile"
-                            element={<Profile />}
-                        />
-
-                    </Route>
-
-
-                    {/* Not Found Route */}
-
-                    <Route
-                        path="/404"
-                        element={<NotFound />}
-                    />
-
-                    <Route
-                        path="*"
-                        element={<NotFound />}
-                    />
-
-
-                    {/* Redirect Route */}
-
-                    <Route
-                        path="/home"
-                        element={<Navigate to="/" replace />}
-                    />
-
-                </Routes>
-
-            </Suspense>
-
-        </ErrorBoundary>
-    );
+          <Route path="/home" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    </ErrorBoundary>
+  );
 }
-
 
 // Main App Component
 
 export default function App() {
-    return <AppRoutes />;
+  return <AppRoutes />;
 }

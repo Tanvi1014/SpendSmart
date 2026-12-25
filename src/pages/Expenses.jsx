@@ -1,4 +1,3 @@
-
 import { useCallback, useMemo, useState } from "react";
 import { Pencil, Plus, Receipt, Search, Trash2 } from "lucide-react";
 
@@ -12,21 +11,11 @@ import {
   SelectField,
 } from "../components/UI";
 
-import {
-  useAuth,
-  useExpenses,
-  useToast,
-} from "../context/AppContext";
+import { useAuth, useExpenses, useToast } from "../context/AppContext";
 
-import {
-  CATEGORIES,
-  categorizeExpense,
-} from "../utils/categorizeExpense";
+import { CATEGORIES, categorizeExpense } from "../utils/categorizeExpense";
 
-import {
-  formatCurrency,
-  today,
-} from "../utils/format";
+import { formatCurrency, today } from "../utils/format";
 
 import useDebounce from "../hooks/useDebounce";
 
@@ -41,7 +30,7 @@ function ExpenseForm({ initial, onClose, onSave }) {
       merchant: "",
       category: "Other",
       paymentMethod: "UPI",
-    }
+    },
   );
 
   const [errors, setErrors] = useState({});
@@ -172,18 +161,11 @@ function ExpenseForm({ initial, onClose, onSave }) {
       </SelectField>
 
       <div className="flex justify-end gap-2 pt-2">
-        <button
-          className="btn btn-ghost"
-          type="button"
-          onClick={onClose}
-        >
+        <button className="btn btn-ghost" type="button" onClick={onClose}>
           Cancel
         </button>
 
-        <button
-          className="btn btn-primary"
-          type="submit"
-        >
+        <button className="btn btn-primary" type="submit">
           {initial ? "Save changes" : "Add expense"}
         </button>
       </div>
@@ -194,13 +176,8 @@ function ExpenseForm({ initial, onClose, onSave }) {
 export default function Expenses() {
   const { currentUser } = useAuth();
 
-  const {
-    expenses,
-    addExpense,
-    updateExpense,
-    deleteExpense,
-    loadDemo,
-  } = useExpenses();
+  const { expenses, addExpense, updateExpense, deleteExpense, loadDemo } =
+    useExpenses();
 
   const { toast } = useToast();
 
@@ -222,7 +199,7 @@ export default function Expenses() {
     const rows = expenses.filter(
       (e) =>
         (!q || `${e.title} ${e.merchant}`.toLowerCase().includes(q)) &&
-        (category === "All" || e.category === category)
+        (category === "All" || e.category === category),
     );
 
     return rows.sort((a, b) =>
@@ -232,14 +209,11 @@ export default function Expenses() {
           ? b.amount - a.amount
           : sort === "low"
             ? a.amount - b.amount
-            : b.date.localeCompare(a.date)
+            : b.date.localeCompare(a.date),
     );
   }, [expenses, debounced, category, sort]);
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filtered.length / PAGE)
-  );
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE));
 
   const visible =
     mode === "pages"
@@ -253,17 +227,11 @@ export default function Expenses() {
   };
 
   const save = (form) => {
-    modal?.id
-      ? updateExpense(modal.id, form)
-      : addExpense(form);
+    modal?.id ? updateExpense(modal.id, form) : addExpense(form);
 
     setModal(null);
 
-    toast(
-      modal?.id
-        ? "Expense updated"
-        : "Expense added"
-    );
+    toast(modal?.id ? "Expense updated" : "Expense added");
   };
 
   return (
@@ -273,10 +241,7 @@ export default function Expenses() {
         title="Expenses"
         description="Capture the payment once. Let the patterns do the sorting."
         actions={
-          <button
-            className="btn btn-primary"
-            onClick={() => setModal({})}
-          >
+          <button className="btn btn-primary" onClick={() => setModal({})}>
             <Plus size={17} />
             Add expense
           </button>
@@ -291,10 +256,7 @@ export default function Expenses() {
           <label className="relative block text-sm font-medium">
             <span className="sr-only">Search expenses</span>
 
-            <Search
-              size={17}
-              className="absolute left-3 top-3 text-muted"
-            />
+            <Search size={17} className="absolute left-3 top-3 text-muted" />
 
             <input
               className="w-full pl-10"
@@ -355,11 +317,8 @@ export default function Expenses() {
         <p>
           {expenses.length} expenses ·{" "}
           {formatCurrency(
-            expenses.reduce(
-              (s, e) => s + Number(e.amount || 0),
-              0
-            ),
-            currentUser.currency
+            expenses.reduce((s, e) => s + Number(e.amount || 0), 0),
+            currentUser.currency,
           )}{" "}
           total · showing {visible.length}
         </p>
@@ -393,11 +352,7 @@ export default function Expenses() {
         <div className="mt-4">
           <EmptyState
             icon={Receipt}
-            title={
-              expenses.length
-                ? "No matches"
-                : "No expenses yet"
-            }
+            title={expenses.length ? "No matches" : "No expenses yet"}
             message={
               expenses.length
                 ? "Try a different search or filter."
@@ -457,23 +412,16 @@ export default function Expenses() {
 
               <tbody className="divide-y">
                 {visible.map((e) => (
-                  <tr
-                    key={e.id}
-                    className="hover:bg-surface-2"
-                  >
+                  <tr key={e.id} className="hover:bg-surface-2">
                     <td className="p-4">
-                      <p className="font-medium">
-                        {e.title}
-                      </p>
+                      <p className="font-medium">{e.title}</p>
 
                       <p className="mt-1 text-xs text-muted">
                         {e.merchant || "No merchant"} · {e.paymentMethod}
                       </p>
                     </td>
 
-                    <td className="p-4 text-muted">
-                      {e.date}
-                    </td>
+                    <td className="p-4 text-muted">{e.date}</td>
 
                     <td className="p-4">
                       <span className="rounded-full bg-brand-soft px-2.5 py-1 text-xs text-brand-text">
@@ -482,10 +430,7 @@ export default function Expenses() {
                     </td>
 
                     <td className="p-4 text-right font-semibold">
-                      {formatCurrency(
-                        e.amount,
-                        currentUser.currency
-                      )}
+                      {formatCurrency(e.amount, currentUser.currency)}
                     </td>
 
                     <td className="p-4">
@@ -513,29 +458,24 @@ export default function Expenses() {
             </table>
           </div>
 
-          {mode === "infinite" &&
-            filtered.length > visible.length && (
-              <div className="p-4 text-center">
-                <button
-                  className="btn btn-ghost"
-                  onClick={() => {
-                    setPage((p) => p + 1);
-                  }}
-                >
-                  Show more ({filtered.length - visible.length} left)
-                </button>
-              </div>
-            )}
+          {mode === "infinite" && filtered.length > visible.length && (
+            <div className="p-4 text-center">
+              <button
+                className="btn btn-ghost"
+                onClick={() => {
+                  setPage((p) => p + 1);
+                }}
+              >
+                Show more ({filtered.length - visible.length} left)
+              </button>
+            </div>
+          )}
         </div>
       )}
 
       {modal && (
         <Modal
-          title={
-            modal.id
-              ? "Edit expense"
-              : "Add expense"
-          }
+          title={modal.id ? "Edit expense" : "Add expense"}
           onClose={() => setModal(null)}
         >
           <ExpenseForm

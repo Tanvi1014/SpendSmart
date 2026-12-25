@@ -1,34 +1,33 @@
+import { describe, it, expect, vi } from "vitest";
+import { renderHook, act } from "@testing-library/react";
+import useDebounce from "./useDebounce";
 
-import { describe, it, expect, vi } from 'vitest';
-import { renderHook, act } from '@testing-library/react';
-import useDebounce from './useDebounce';
-
-describe('useDebounce', () => {
-  it('updates only after the delay', () => {
+describe("useDebounce", () => {
+  it("updates only after the delay", () => {
     vi.useFakeTimers();
 
     const { result, rerender } = renderHook(
       ({ value }) => useDebounce(value, 300),
       {
-        initialProps: { value: 'a' }
-      }
+        initialProps: { value: "a" },
+      },
     );
 
-    rerender({ value: 'b' });
+    rerender({ value: "b" });
 
-    expect(result.current).toBe('a');
+    expect(result.current).toBe("a");
 
     act(() => {
       vi.advanceTimersByTime(299);
     });
 
-    expect(result.current).toBe('a');
+    expect(result.current).toBe("a");
 
     act(() => {
       vi.advanceTimersByTime(1);
     });
 
-    expect(result.current).toBe('b');
+    expect(result.current).toBe("b");
 
     vi.useRealTimers();
   });

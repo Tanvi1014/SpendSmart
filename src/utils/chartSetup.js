@@ -1,4 +1,3 @@
-
 import {
   ArcElement,
   BarElement,
@@ -6,10 +5,10 @@ import {
   LinearScale,
   Tooltip,
   Legend,
-  Chart
-} from 'chart.js';
+  Chart,
+} from "chart.js";
 
-import { CHART } from './palette';
+import { CHART } from "./palette";
 
 Chart.register(
   ArcElement,
@@ -17,7 +16,7 @@ Chart.register(
   CategoryScale,
   LinearScale,
   Tooltip,
-  Legend
+  Legend,
 );
 
 Chart.defaults.color = CHART.text;

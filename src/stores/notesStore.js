@@ -1,31 +1,29 @@
-import { create } from 'zustand';
-import { getData, saveData } from '../services/storage';
+import { create } from "zustand";
+import { getData, saveData } from "../services/storage";
 
 export const useNotesStore = create((set, get) => ({
+  notes: getData("notes", []),
 
-    notes: getData('notes', []),
+  addNote: (text) => {
+    const notes = [
+      {
+        id: crypto.randomUUID(),
+        text,
+        createdAt: new Date().toISOString(),
+      },
+      ...get().notes,
+    ];
 
-    addNote: (text) => {
-        const notes = [
-            {
-                id: crypto.randomUUID(),
-                text,
-                createdAt: new Date().toISOString()
-            },
-            ...get().notes
-        ];
+    saveData("notes", notes);
 
-        saveData('notes', notes);
+    set({ notes });
+  },
 
-        set({ notes });
-    },
+  deleteNote: (id) => {
+    const notes = get().notes.filter((n) => n.id !== id);
 
-    deleteNote: (id) => {
-        const notes = get().notes.filter(n => n.id !== id);
+    saveData("notes", notes);
 
-        saveData('notes', notes);
-
-        set({ notes });
-    }
-
+    set({ notes });
+  },
 }));

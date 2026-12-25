@@ -1,18 +1,17 @@
-
-import { createContext, useContext, useMemo, useState } from 'react';
-import useLocalStorage from '../hooks/useLocalStorage';
+import { createContext, useContext, useMemo, useState } from "react";
+import useLocalStorage from "../hooks/useLocalStorage";
 import {
   clearUserKeys,
   getData,
   removeData,
-  saveData
-} from '../services/storage';
-import { uid } from '../utils/format';
+  saveData,
+} from "../services/storage";
+import { uid } from "../utils/format";
 import {
   makeDemoBudgets,
   makeDemoExpenses,
-  makeDemoGroup
-} from '../data/demoData';
+  makeDemoGroup,
+} from "../data/demoData";
 
 const ThemeContext = createContext();
 const ToastContext = createContext();
@@ -24,9 +23,9 @@ const GroupContext = createContext();
 // ==================== THEME CONTEXT ====================
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useLocalStorage('theme', 'dark');
+  const [theme, setTheme] = useLocalStorage("theme", "dark");
 
-  const toggle = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+  const toggle = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
 
   useMemo(() => {
     document.documentElement.dataset.theme = theme;
@@ -46,15 +45,12 @@ export const useTheme = () => useContext(ThemeContext);
 export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
 
-  const toast = (message, type = 'success') => {
+  const toast = (message, type = "success") => {
     const id = uid();
 
     setToasts((t) => [...t, { id, message, type }]);
 
-    setTimeout(
-      () => setToasts((t) => t.filter((x) => x.id !== id)),
-      3000
-    );
+    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3000);
   };
 
   return (
@@ -69,7 +65,7 @@ export function ToastProvider({ children }) {
           <div
             key={t.id}
             className={`rounded-lg border-l-4 bg-surface px-4 py-3 text-sm shadow-xl ${
-              t.type === 'error' ? 'border-danger' : 'border-brand'
+              t.type === "error" ? "border-danger" : "border-brand"
             }`}
           >
             {t.message}
@@ -85,19 +81,17 @@ export const useToast = () => useContext(ToastContext);
 // ==================== AUTH CONTEXT ====================
 
 export function AuthProvider({ children }) {
-  const [users, setUsers] = useLocalStorage('users', []);
-  const [session, setSession] = useLocalStorage('session', null);
+  const [users, setUsers] = useLocalStorage("users", []);
+  const [session, setSession] = useLocalStorage("session", null);
 
   const currentUser = useMemo(
     () => users.find((u) => u.id === session) || null,
-    [users, session]
+    [users, session],
   );
 
   const register = ({ name, email, password }) => {
-    if (
-      users.some((u) => u.email.toLowerCase() === email.toLowerCase())
-    ) {
-      return { error: 'Email already registered' };
+    if (users.some((u) => u.email.toLowerCase() === email.toLowerCase())) {
+      return { error: "Email already registered" };
     }
 
     const user = {
@@ -105,8 +99,8 @@ export function AuthProvider({ children }) {
       name,
       email,
       password,
-      currency: 'INR',
-      monthlyIncome: 0
+      currency: "INR",
+      monthlyIncome: 0,
     };
 
     setUsers((list) => [...list, user]);
@@ -119,11 +113,11 @@ export function AuthProvider({ children }) {
     const user = users.find(
       (u) =>
         u.email.toLowerCase() === email.toLowerCase() &&
-        u.password === password
+        u.password === password,
     );
 
     if (!user) {
-      return { error: 'Invalid email or password' };
+      return { error: "Invalid email or password" };
     }
 
     setSession(user.id);
@@ -135,9 +129,7 @@ export function AuthProvider({ children }) {
 
   const updateUser = (patch) =>
     setUsers((list) =>
-      list.map((u) =>
-        u.id === currentUser?.id ? { ...u, ...patch } : u
-      )
+      list.map((u) => (u.id === currentUser?.id ? { ...u, ...patch } : u)),
     );
 
   const changePassword = (current, next) => {
@@ -151,18 +143,16 @@ export function AuthProvider({ children }) {
   };
 
   const startDemo = () => {
-    let demo = users.find(
-      (u) => u.email === 'demo@spendsmart.app'
-    );
+    let demo = users.find((u) => u.email === "demo@spendsmart.app");
 
     if (!demo) {
       demo = {
         id: uid(),
-        name: 'Demo User',
-        email: 'demo@spendsmart.app',
-        password: 'demo1234',
-        currency: 'INR',
-        monthlyIncome: 50000
+        name: "Demo User",
+        email: "demo@spendsmart.app",
+        password: "demo1234",
+        currency: "INR",
+        monthlyIncome: 50000,
       };
 
       setUsers((list) => [...list, demo]);
@@ -177,7 +167,7 @@ export function AuthProvider({ children }) {
 
       saveData(
         `${demo.id}:sharedExpenses`,
-        seeded.expenses.map((e) => ({ ...e, groupId }))
+        seeded.expenses.map((e) => ({ ...e, groupId })),
       );
     }
 
@@ -191,9 +181,7 @@ export function AuthProvider({ children }) {
 
     clearUserKeys(currentUser.id);
 
-    setUsers((list) =>
-      list.filter((u) => u.id !== currentUser.id)
-    );
+    setUsers((list) => list.filter((u) => u.id !== currentUser.id));
 
     setSession(null);
   };
@@ -210,7 +198,7 @@ export function AuthProvider({ children }) {
         startDemo,
         updateUser,
         changePassword,
-        deleteAccount
+        deleteAccount,
       }}
     >
       {children}
@@ -226,10 +214,8 @@ export function ExpenseProvider({ children }) {
   const { currentUser } = useAuth();
 
   const [expenses, setExpenses] = useLocalStorage(
-    currentUser
-      ? `${currentUser.id}:expenses`
-      : 'guest:expenses',
-    []
+    currentUser ? `${currentUser.id}:expenses` : "guest:expenses",
+    [],
   );
 
   const addExpense = (e) =>
@@ -237,9 +223,7 @@ export function ExpenseProvider({ children }) {
 
   const updateExpense = (id, patch) =>
     setExpenses((list) =>
-      list.map((e) =>
-        e.id === id ? { ...e, ...patch } : e
-      )
+      list.map((e) => (e.id === id ? { ...e, ...patch } : e)),
     );
 
   const deleteExpense = (id) =>
@@ -255,7 +239,7 @@ export function ExpenseProvider({ children }) {
         addExpense,
         updateExpense,
         deleteExpense,
-        loadDemo
+        loadDemo,
       }}
     >
       {children}
@@ -271,20 +255,15 @@ export function BudgetProvider({ children }) {
   const { currentUser } = useAuth();
 
   const [budgets, setBudgets] = useLocalStorage(
-    currentUser
-      ? `${currentUser.id}:budgets`
-      : 'guest:budgets',
-    []
+    currentUser ? `${currentUser.id}:budgets` : "guest:budgets",
+    [],
   );
 
-  const addBudget = (b) =>
-    setBudgets((list) => [...list, { ...b, id: uid() }]);
+  const addBudget = (b) => setBudgets((list) => [...list, { ...b, id: uid() }]);
 
   const updateBudget = (id, patch) =>
     setBudgets((list) =>
-      list.map((b) =>
-        b.id === id ? { ...b, ...patch } : b
-      )
+      list.map((b) => (b.id === id ? { ...b, ...patch } : b)),
     );
 
   const deleteBudget = (id) =>
@@ -300,7 +279,7 @@ export function BudgetProvider({ children }) {
         addBudget,
         updateBudget,
         deleteBudget,
-        loadDemo
+        loadDemo,
       }}
     >
       {children}
@@ -316,47 +295,33 @@ export function GroupProvider({ children }) {
   const { currentUser } = useAuth();
 
   const [groups, setGroups] = useLocalStorage(
-    currentUser
-      ? `${currentUser.id}:groups`
-      : 'guest:groups',
-    []
+    currentUser ? `${currentUser.id}:groups` : "guest:groups",
+    [],
   );
 
   const [sharedExpenses, setSharedExpenses] = useLocalStorage(
-    currentUser
-      ? `${currentUser.id}:sharedExpenses`
-      : 'guest:sharedExpenses',
-    []
+    currentUser ? `${currentUser.id}:sharedExpenses` : "guest:sharedExpenses",
+    [],
   );
 
-  const addGroup = (g) =>
-    setGroups((list) => [...list, { ...g, id: uid() }]);
+  const addGroup = (g) => setGroups((list) => [...list, { ...g, id: uid() }]);
 
   const updateGroup = (id, patch) =>
     setGroups((list) =>
-      list.map((g) =>
-        g.id === id ? { ...g, ...patch } : g
-      )
+      list.map((g) => (g.id === id ? { ...g, ...patch } : g)),
     );
 
   const deleteGroup = (id) => {
     setGroups((list) => list.filter((g) => g.id !== id));
 
-    setSharedExpenses((list) =>
-      list.filter((e) => e.groupId !== id)
-    );
+    setSharedExpenses((list) => list.filter((e) => e.groupId !== id));
   };
 
   const addSharedExpense = (e) =>
-    setSharedExpenses((list) => [
-      { ...e, id: uid() },
-      ...list
-    ]);
+    setSharedExpenses((list) => [{ ...e, id: uid() }, ...list]);
 
   const deleteSharedExpense = (id) =>
-    setSharedExpenses((list) =>
-      list.filter((e) => e.id !== id)
-    );
+    setSharedExpenses((list) => list.filter((e) => e.id !== id));
 
   const loadDemo = () => {
     const seeded = makeDemoGroup(currentUser);
@@ -364,9 +329,7 @@ export function GroupProvider({ children }) {
 
     setGroups([seeded.group]);
 
-    setSharedExpenses(
-      seeded.expenses.map((e) => ({ ...e, groupId }))
-    );
+    setSharedExpenses(seeded.expenses.map((e) => ({ ...e, groupId })));
   };
 
   return (
@@ -381,7 +344,7 @@ export function GroupProvider({ children }) {
         deleteGroup,
         addSharedExpense,
         deleteSharedExpense,
-        loadDemo
+        loadDemo,
       }}
     >
       {children}

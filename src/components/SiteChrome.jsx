@@ -1,13 +1,12 @@
-
-import { Link, useNavigate } from 'react-router-dom';
-import { useAuth, useTheme } from '../context/AppContext';
-import { Moon, Sun } from 'lucide-react';
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth, useTheme } from "../context/AppContext";
+import { Moon, Sun } from "lucide-react";
 
 function Brand({ large = false }) {
   return (
     <span
       className={`flex items-center gap-2 ${
-        large ? 'text-xl' : 'text-lg'
+        large ? "text-xl" : "text-lg"
       } font-bold tracking-tight`}
     >
       <span className="brand-mark" aria-hidden="true">
@@ -37,31 +36,19 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm text-muted md:flex">
-          <a
-            href="/#features"
-            className="transition hover:text-ink"
-          >
+          <a href="/#features" className="transition hover:text-ink">
             Features
           </a>
 
-          <a
-            href="/#how"
-            className="transition hover:text-ink"
-          >
+          <a href="/#how" className="transition hover:text-ink">
             How it works
           </a>
 
-          <a
-            href="/#faq"
-            className="transition hover:text-ink"
-          >
+          <a href="/#faq" className="transition hover:text-ink">
             FAQ
           </a>
 
-          <Link
-            to="/about"
-            className="transition hover:text-ink"
-          >
+          <Link to="/about" className="transition hover:text-ink">
             About
           </Link>
         </nav>
@@ -72,17 +59,13 @@ export function SiteHeader() {
             aria-label="Toggle theme"
             onClick={toggle}
           >
-            {theme === 'dark' ? (
-              <Sun size={17} />
-            ) : (
-              <Moon size={17} />
-            )}
+            {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
           </button>
 
           {currentUser ? (
             <button
               className="btn btn-primary"
-              onClick={() => nav('/dashboard')}
+              onClick={() => nav("/dashboard")}
             >
               Open app
             </button>
@@ -95,7 +78,7 @@ export function SiteHeader() {
               <Link
                 className="btn btn-primary hidden sm:inline-flex"
                 to="/auth"
-                state={{ mode: 'register' }}
+                state={{ mode: "register" }}
               >
                 Sign up
               </Link>

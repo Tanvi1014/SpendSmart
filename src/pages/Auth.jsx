@@ -1,34 +1,14 @@
-
 import { useEffect, useState } from "react";
-import {
-  Link,
-  useLocation,
-  useNavigate,
-} from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
-import {
-  Eye,
-  EyeOff,
-  ArrowLeft,
-} from "lucide-react";
+import { Eye, EyeOff, ArrowLeft } from "lucide-react";
 
-import {
-  Tabs,
-  Field,
-} from "../components/UI";
+import { Tabs, Field } from "../components/UI";
 
-import {
-  useAuth,
-  useToast,
-} from "../context/AppContext";
+import { useAuth, useToast } from "../context/AppContext";
 
 export default function Auth() {
-  const {
-    currentUser,
-    login,
-    register,
-    startDemo,
-  } = useAuth();
+  const { currentUser, login, register, startDemo } = useAuth();
 
   const { toast } = useToast();
 
@@ -36,9 +16,7 @@ export default function Auth() {
   const nav = useNavigate();
 
   const [mode, setMode] = useState(
-    location.state?.mode === "register"
-      ? "register"
-      : "login"
+    location.state?.mode === "register" ? "register" : "login",
   );
 
   const [form, setForm] = useState({
@@ -53,10 +31,7 @@ export default function Auth() {
 
   useEffect(() => {
     if (currentUser) {
-      nav(
-        location.state?.from || "/dashboard",
-        { replace: true }
-      );
+      nav(location.state?.from || "/dashboard", { replace: true });
     }
   }, [currentUser, location.state, nav]);
 
@@ -83,9 +58,7 @@ export default function Auth() {
       next.name = "Name is required";
     }
 
-    if (
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)
-    ) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       next.email = "Enter a valid email";
     }
 
@@ -93,17 +66,11 @@ export default function Auth() {
       next.password = "Password is required";
     }
 
-    if (
-      mode === "register" &&
-      form.password.length < 6
-    ) {
+    if (mode === "register" && form.password.length < 6) {
       next.password = "Use at least 6 characters";
     }
 
-    if (
-      mode === "register" &&
-      form.password !== form.confirm
-    ) {
+    if (mode === "register" && form.password !== form.confirm) {
       next.confirm = "Passwords must match";
     }
 
@@ -113,9 +80,7 @@ export default function Auth() {
     }
 
     const result =
-      mode === "login"
-        ? login(form.email, form.password)
-        : register(form);
+      mode === "login" ? login(form.email, form.password) : register(form);
 
     if (result.error) {
       setErrors({
@@ -125,11 +90,7 @@ export default function Auth() {
       return;
     }
 
-    toast(
-      mode === "login"
-        ? "Welcome back!"
-        : "Account created"
-    );
+    toast(mode === "login" ? "Welcome back!" : "Account created");
 
     nav(location.state?.from || "/dashboard");
   };
@@ -137,20 +98,12 @@ export default function Auth() {
   return (
     <div className="min-h-screen bg-canvas">
       <header className="mx-auto flex max-w-[1100px] items-center justify-between px-4 py-6 sm:px-6">
-        <Link
-          to="/"
-          className="text-lg font-bold"
-        >
+        <Link to="/" className="text-lg font-bold">
           Spend
-          <span className="text-pink-text">
-            Smart
-          </span>
+          <span className="text-pink-text">Smart</span>
         </Link>
 
-        <Link
-          to="/"
-          className="flex items-center gap-2 text-sm text-muted"
-        >
+        <Link to="/" className="flex items-center gap-2 text-sm text-muted">
           <ArrowLeft size={16} />
           Back home
         </Link>
@@ -167,8 +120,8 @@ export default function Auth() {
           </h1>
 
           <p className="mt-6 max-w-lg text-lg leading-8 text-muted">
-            Create a local account or explore the full
-            Goa Trip demo. No payment details. No server.
+            Create a local account or explore the full Goa Trip demo. No payment
+            details. No server.
           </p>
         </div>
 
@@ -185,10 +138,7 @@ export default function Auth() {
             }}
           />
 
-          <form
-            onSubmit={submit}
-            className="mt-7 space-y-4"
-          >
+          <form onSubmit={submit} className="mt-7 space-y-4">
             {mode === "register" && (
               <Field
                 label="Full name"
@@ -212,7 +162,6 @@ export default function Auth() {
 
             <label className="block text-sm font-medium">
               Password
-
               <div className="relative mt-2">
                 <input
                   className="w-full pr-11"
@@ -221,9 +170,7 @@ export default function Auth() {
                   value={form.password}
                   onChange={update}
                   autoComplete={
-                    mode === "login"
-                      ? "current-password"
-                      : "new-password"
+                    mode === "login" ? "current-password" : "new-password"
                   }
                   aria-invalid={Boolean(errors.password)}
                 />
@@ -231,26 +178,14 @@ export default function Auth() {
                 <button
                   type="button"
                   className="icon-btn absolute right-1 top-1 border-0"
-                  aria-label={
-                    show
-                      ? "Hide password"
-                      : "Show password"
-                  }
+                  aria-label={show ? "Hide password" : "Show password"}
                   onClick={() => setShow((v) => !v)}
                 >
-                  {show ? (
-                    <EyeOff size={17} />
-                  ) : (
-                    <Eye size={17} />
-                  )}
+                  {show ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
               </div>
-
               {errors.password && (
-                <span
-                  role="alert"
-                  className="mt-1 block text-xs text-danger"
-                >
+                <span role="alert" className="mt-1 block text-xs text-danger">
                   {errors.password}
                 </span>
               )}
@@ -281,7 +216,7 @@ export default function Auth() {
                   onClick={() =>
                     toast(
                       "Password reset is not available in the demo.",
-                      "error"
+                      "error",
                     )
                   }
                 >
@@ -290,13 +225,8 @@ export default function Auth() {
               </div>
             )}
 
-            <button
-              className="btn btn-primary w-full"
-              type="submit"
-            >
-              {mode === "login"
-                ? "Log in"
-                : "Create account"}
+            <button className="btn btn-primary w-full" type="submit">
+              {mode === "login" ? "Log in" : "Create account"}
             </button>
           </form>
 
@@ -318,8 +248,8 @@ export default function Auth() {
           </button>
 
           <p className="mt-5 text-center text-xs leading-5 text-muted">
-            Demo auth only. Passwords are stored unhashed
-            in this browser. Never reuse a real password.
+            Demo auth only. Passwords are stored unhashed in this browser. Never
+            reuse a real password.
           </p>
         </div>
       </main>

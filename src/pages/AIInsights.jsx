@@ -1,12 +1,6 @@
-
 import { useMemo } from "react";
 
-import {
-  BrainCircuit,
-  Check,
-  Lock,
-  TrendingUp,
-} from "lucide-react";
+import { BrainCircuit, Check, Lock, TrendingUp } from "lucide-react";
 
 import {
   PageHeader,
@@ -26,30 +20,14 @@ import {
 import { detectRecurring } from "../utils/recurring";
 import { healthScore } from "../utils/health";
 
-import {
-  formatCurrency,
-  monthKey,
-  prevMonthKey,
-} from "../utils/format";
+import { formatCurrency, monthKey, prevMonthKey } from "../utils/format";
 
 import { categoryTotals } from "../utils/analytics";
 
 const badgeDefs = [
-  [
-    "First Step",
-    "Add your first expense",
-    (d) => d.expenses.length >= 1,
-  ],
-  [
-    "Tracker",
-    "Record 10 expenses",
-    (d) => d.expenses.length >= 10,
-  ],
-  [
-    "Planner",
-    "Set a budget",
-    (d) => d.budgets.length > 0,
-  ],
+  ["First Step", "Add your first expense", (d) => d.expenses.length >= 1],
+  ["Tracker", "Record 10 expenses", (d) => d.expenses.length >= 10],
+  ["Planner", "Set a budget", (d) => d.budgets.length > 0],
   [
     "On Budget",
     "Keep current budgets under their limits",
@@ -57,11 +35,7 @@ const badgeDefs = [
       d.currentBudgets.length > 0 &&
       d.currentBudgets.every((b) => b.spent <= b.limit),
   ],
-  [
-    "Team Player",
-    "Create a group",
-    (d) => d.groups.length > 0,
-  ],
+  ["Team Player", "Create a group", (d) => d.groups.length > 0],
   [
     "Square Up",
     "Record a settlement payment",
@@ -71,24 +45,19 @@ const badgeDefs = [
     "7-Day Streak",
     "Log expenses on 7 consecutive days",
     (d) => {
-      const dates = [
-        ...new Set(d.expenses.map((e) => e.date)),
-      ].sort();
+      const dates = [...new Set(d.expenses.map((e) => e.date))].sort();
 
       return dates.some((x, i) =>
-        dates.slice(i, i + 7).every(
-          (v, j) =>
-            new Date(v).getTime() ===
-            new Date(x).getTime() + j * 86400000
-        )
+        dates
+          .slice(i, i + 7)
+          .every(
+            (v, j) =>
+              new Date(v).getTime() === new Date(x).getTime() + j * 86400000,
+          ),
       );
     },
   ],
-  [
-    "Reporter",
-    "Export a report",
-    (d) => d.exported,
-  ],
+  ["Reporter", "Export a report", (d) => d.exported],
   [
     "Saver",
     "Leave at least 20% of income unspent",
@@ -119,16 +88,11 @@ export default function AIInsights() {
 
   const cats = categoryTotals(expenses, month);
 
-  const top = Object.entries(cats).sort(
-    (a, b) => b[1] - a[1]
-  )[0];
+  const top = Object.entries(cats).sort((a, b) => b[1] - a[1])[0];
 
   const currentSpend = expenses
     .filter((e) => e.date?.startsWith(month))
-    .reduce(
-      (s, e) => s + Number(e.amount || 0),
-      0
-    );
+    .reduce((s, e) => s + Number(e.amount || 0), 0);
 
   const data = {
     expenses,
@@ -143,13 +107,9 @@ export default function AIInsights() {
           .filter(
             (e) =>
               e.date?.startsWith(month) &&
-              (b.category === "All" ||
-                e.category === b.category)
+              (b.category === "All" || e.category === b.category),
           )
-          .reduce(
-            (s, e) => s + Number(e.amount || 0),
-            0
-          ),
+          .reduce((s, e) => s + Number(e.amount || 0), 0),
       })),
 
     groups,
@@ -158,25 +118,16 @@ export default function AIInsights() {
     currentSpend,
 
     exported: Boolean(
-      localStorage.getItem(
-        `spendsmart_${currentUser.id}:activity`
-      )
+      localStorage.getItem(`spendsmart_${currentUser.id}:activity`),
     ),
   };
 
-  const earned = badgeDefs.filter(
-    ([, _, test]) => test(data)
-  ).length;
+  const earned = badgeDefs.filter(([, _, test]) => test(data)).length;
 
   const insights = useMemo(() => {
     const previous = expenses
-      .filter((e) =>
-        e.date?.startsWith(prevMonthKey(month))
-      )
-      .reduce(
-        (s, e) => s + Number(e.amount || 0),
-        0
-      );
+      .filter((e) => e.date?.startsWith(prevMonthKey(month)))
+      .reduce((s, e) => s + Number(e.amount || 0), 0);
 
     const items = [];
 
@@ -210,7 +161,7 @@ export default function AIInsights() {
         "Your biggest category",
         `${top[0]} accounts for ${formatCurrency(
           top[1],
-          currentUser.currency
+          currentUser.currency,
         )} this month.`,
       ]);
     }
@@ -226,14 +177,7 @@ export default function AIInsights() {
     }
 
     return items;
-  }, [
-    expenses,
-    month,
-    currentSpend,
-    top,
-    recurring,
-    currentUser.currency,
-  ]);
+  }, [expenses, month, currentSpend, top, recurring, currentUser.currency]);
 
   return (
     <div>
@@ -267,9 +211,7 @@ export default function AIInsights() {
                   : `${health.score} points from ${
                       health.components.length
                     } available rule${
-                      health.components.length === 1
-                        ? ""
-                        : "s"
+                      health.components.length === 1 ? "" : "s"
                     }.`}
               </p>
             </div>
@@ -287,13 +229,9 @@ export default function AIInsights() {
                     </span>
                   </div>
 
-                  <ProgressBar
-                    value={(c.points / c.max) * 100}
-                  />
+                  <ProgressBar value={(c.points / c.max) * 100} />
 
-                  <p className="mt-1 text-xs text-muted">
-                    {c.note}
-                  </p>
+                  <p className="mt-1 text-xs text-muted">{c.note}</p>
                 </div>
               ))}
             </div>
@@ -305,10 +243,9 @@ export default function AIInsights() {
             </summary>
 
             <p className="mt-3 text-sm leading-6 text-muted">
-              Budget adherence is worth 40 points,
-              savings rate 30, and same-day spending
-              trend 30. Components without data are
-              dropped and the result is rescaled to 100.
+              Budget adherence is worth 40 points, savings rate 30, and same-day
+              spending trend 30. Components without data are dropped and the
+              result is rescaled to 100.
             </p>
           </details>
         </Panel>
@@ -320,27 +257,18 @@ export default function AIInsights() {
           {insights.length ? (
             <div className="space-y-3">
               {insights.map(([tag, title, copy]) => (
-                <div
-                  key={title}
-                  className="rounded-lg border bg-canvas p-4"
-                >
+                <div key={title} className="rounded-lg border bg-canvas p-4">
                   <span
                     className={`text-xs font-bold uppercase tracking-wider ${
-                      tag === "Heads up"
-                        ? "text-warn"
-                        : "text-brand-text"
+                      tag === "Heads up" ? "text-warn" : "text-brand-text"
                     }`}
                   >
                     {tag}
                   </span>
 
-                  <h3 className="mt-2">
-                    {title}
-                  </h3>
+                  <h3 className="mt-2">{title}</h3>
 
-                  <p className="mt-1 text-sm leading-6 text-muted">
-                    {copy}
-                  </p>
+                  <p className="mt-1 text-sm leading-6 text-muted">{copy}</p>
                 </div>
               ))}
             </div>
@@ -368,9 +296,7 @@ export default function AIInsights() {
                     className="flex items-center justify-between border-b pb-3"
                   >
                     <div>
-                      <p className="font-medium">
-                        {r.merchant}
-                      </p>
+                      <p className="font-medium">{r.merchant}</p>
 
                       <p className="mt-1 text-xs text-muted">
                         {r.category} · seen in {r.months} months
@@ -378,10 +304,7 @@ export default function AIInsights() {
                     </div>
 
                     <strong>
-                      {formatCurrency(
-                        r.amount,
-                        currentUser.currency
-                      )}
+                      {formatCurrency(r.amount, currentUser.currency)}
                     </strong>
                   </div>
                 ))}
@@ -390,18 +313,15 @@ export default function AIInsights() {
               <p className="mt-4 text-sm text-muted">
                 Approximate monthly total:{" "}
                 {formatCurrency(
-                  recurring.reduce(
-                    (s, r) => s + r.amount,
-                    0
-                  ),
-                  currentUser.currency
+                  recurring.reduce((s, r) => s + r.amount, 0),
+                  currentUser.currency,
                 )}
               </p>
             </>
           ) : (
             <p className="text-sm text-muted">
-              Record the same merchant across three
-              months to see a recurring pattern.
+              Record the same merchant across three months to see a recurring
+              pattern.
             </p>
           )}
         </Panel>
@@ -428,36 +348,24 @@ export default function AIInsights() {
               <div
                 key={name}
                 className={`rounded-lg border p-4 ${
-                  active
-                    ? "bg-brand-soft"
-                    : "bg-canvas opacity-65"
+                  active ? "bg-brand-soft" : "bg-canvas opacity-65"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <h3>{name}</h3>
 
                   {active ? (
-                    <Check
-                      size={17}
-                      className="text-good"
-                    />
+                    <Check size={17} className="text-good" />
                   ) : (
-                    <Lock
-                      size={16}
-                      className="text-muted"
-                    />
+                    <Lock size={16} className="text-muted" />
                   )}
                 </div>
 
-                <p className="mt-2 text-xs text-muted">
-                  {copy}
-                </p>
+                <p className="mt-2 text-xs text-muted">{copy}</p>
 
                 <p
                   className={`mt-3 text-xs font-semibold ${
-                    active
-                      ? "text-good"
-                      : "text-muted"
+                    active ? "text-good" : "text-muted"
                   }`}
                 >
                   {active ? "Earned" : "Locked"}
